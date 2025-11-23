@@ -1,0 +1,196 @@
+:root {
+  --background-color: #ffffff;
+  --sidebar-background: #f5f5f5;
+  --text-color: #333333;
+  --user-message-bg: #dcf8c6;
+  --assistant-message-bg: #ececec;
+  --border-color: #cccccc;
+}
+
+body.dark {
+  --background-color: #121212;
+  --sidebar-background: #1e1e1e;
+  --text-color: #e0e0e0;
+  --user-message-bg: #388e3c;
+  --assistant-message-bg: #333333;
+  --border-color: #444444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  height: 100vh;
+  display: flex;
+}
+
+#app {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+#sidebar {
+  background-color: var(--sidebar-background);
+  width: 280px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+}
+
+#newChatBtn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+#chatList {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-bottom: 5px;
+  border: 1px solid transparent;
+}
+
+.chat-item:hover,
+.chat-item.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #0056b3;
+}
+
+#darkModeToggle {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  border: none;
+  background-color: #6c757d;
+  color: white;
+}
+
+#chatPanel {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  overflow: hidden;
+}
+
+#messages {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+  margin-bottom: 10px;
+}
+
+.message {
+  max-width: 65%;
+  margin-bottom: 12px;
+  padding: 10px 15px;
+  border-radius: 15px;
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  background-color: var(--user-message-bg);
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+  color: #000;
+}
+
+.message.assistant {
+  background-color: var(--assistant-message-bg);
+  align-self: flex-start;
+  border-bottom-left-radius: 0;
+  color: #000;
+}
+
+#messageForm {
+  display: flex;
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+}
+
+#messageInput {
+  flex-grow: 1;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  outline: none;
+}
+
+#messageInput:focus {
+  border-color: #007bff;
+}
+
+#messageForm button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0 20px;
+  margin-left: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Typing loader animation */
+#typingLoader {
+  width: 60px;
+  height: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.typingDot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--assistant-message-bg);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: blink 1.4s infinite;
+}
+
+.typingDot:nth-child(1) {
+  animation-delay: 0s;
+}
+.typingDot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typingDot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 80%, 100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
